@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226 73% 7%; /* #050B1F - Deep Cosmic Blue */
+    --foreground: 210 40% 98%;
+
+    --card: 226 73% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 226 73% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 221 100% 50%; /* #0052FF - Space Blue */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 226 50% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 226 50% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 219 100% 72%; /* #70A1FF */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 226 50% 20%;
+    --input: 226 50% 20%;
+    --ring: 221 100% 50%;
+
+    --radius: 0.75rem;
+
+    --font-sans: 'Geist', sans-serif;
+    --font-display: 'Playfair Display', serif;
+  }
+
+  /* Keep dark mode same as root for consistency in space theme */
+  .dark {
+    --background: 226 73% 7%;
+    --foreground: 210 40% 98%;
+    --card: 226 73% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 226 73% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 100% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 226 50% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 226 50% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 219 100% 72%;
+    --accent-foreground: 210 40% 98%;
+    --border: 226 50% 20%;
+    --input: 226 50% 20%;
+    --ring: 221 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .glass-morphism {
+    @apply backdrop-blur-md bg-background/80 border border-border/50;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+
+  .space-gradient {
+    background: radial-gradient(circle at top right, hsl(var(--primary) / 0.1), transparent),
+                radial-gradient(circle at bottom left, hsl(var(--accent) / 0.05), transparent);
+  }
+
+  .cosmic-card {
+    @apply relative overflow-hidden transition-all duration-500 border border-border/50;
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--secondary) / 0.5));
+  }
+
+  .cosmic-card:hover {
+    @apply border-primary/30 shadow-2xl shadow-primary/10;
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
